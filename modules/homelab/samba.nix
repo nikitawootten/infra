@@ -5,7 +5,6 @@
     {
       lib,
       config,
-      pkgs,
       ...
     }:
     let
@@ -30,8 +29,6 @@
         services.avahi = {
           enable = true;
           openFirewall = true;
-          publish.enable = true;
-          publish.userServices = true;
           nssmdns4 = true;
         };
 

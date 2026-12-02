@@ -26,7 +26,7 @@
 
         services.kanidm = {
           # Note run `kanidmd domain upgrade-check` before upgrading major/minor versions
-          package = pkgs.kanidmWithSecretProvisioning_1_11;
+          package = pkgs.kanidmWithSecretProvisioning_1_12;
 
           client.enable = true;
           client.settings.uri = config.services.kanidm.server.settings.origin;

@@ -60,6 +60,7 @@
             "--server.http.listen-addr=127.0.0.1:12345"
             "--storage.path=/var/lib/alloy"
             "--disable-reporting"
+            "--stability.level=experimental"
           ];
         };
         environment.etc."alloy/config.alloy".text = ''

@@ -24,7 +24,10 @@
       system.configurationRevision = self.rev or self.dirtyRev or null;
 
       # Needed to build remote nixos systems
-      environment.systemPackages = with pkgs; [ nixos-rebuild ];
+      environment.systemPackages = with pkgs; [
+        nixos-rebuild
+        dix
+      ];
 
       # System preferences
       system = {

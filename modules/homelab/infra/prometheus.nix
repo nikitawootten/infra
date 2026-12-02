@@ -167,7 +167,7 @@
 
                     {
                       alert = "ZfsPoolSpaceLow";
-                      expr = "100 * zfs_pool_allocated_bytes / zfs_pool_size_bytes >= 85";
+                      expr = "100 * zfs_pool_allocated_bytes / zfs_pool_size_bytes >= 95";
                       for = "5m";
                       labels.severity = "warning";
                       annotations = {

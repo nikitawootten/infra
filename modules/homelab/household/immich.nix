@@ -1,12 +1,7 @@
 { ... }:
 {
   flake.nixosModules.homelab-immich =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, lib, ... }:
     let
       cfg = config.homelab.household.immich;
       kanidmGroup = "immich_users";
@@ -17,9 +12,6 @@
       ];
       groupsClaim = "immich_role";
       clientId = "immich";
-
-      # Runtime config file path
-      runtimeConfigFile = "/run/immich/config.json";
     in
     {
       options.homelab.household.immich = config.lib.homelab.mkServiceOptionSet "Immich" "immich" cfg // {
@@ -39,7 +31,7 @@
               autoLaunch = true;
               autoRegister = true;
               inherit clientId;
-              clientSecret = "\${IMMICH_OAUTH_CLIENT_SECRET}"; # Will be replaced by envsubst
+              clientSecret._secret = cfg.clientSecretFile;
               issuerUrl = "https://${config.homelab.infra.kanidm.domain}/oauth2/openid/${clientId}";
               scope = "openid profile email ${groupsClaim}";
               signingAlgorithm = "RS256";
@@ -48,65 +40,6 @@
           };
           mediaLocation = "${config.homelab.media.mediaRoot}/immich";
           accelerationDevices = null;
-        };
-
-        systemd.services.immich-config-setup = {
-          description = "Generate Immich configuration with secrets";
-          wantedBy = [ "immich-server.service" ];
-          before = [ "immich-server.service" ];
-          serviceConfig = {
-            Type = "oneshot";
-            RemainAfterExit = true;
-            User = "root";
-            ExecStart = pkgs.writeShellScript "immich-config-setup" ''
-              set -euo pipefail
-
-              mkdir -p "$(dirname "${runtimeConfigFile}")"
-
-              if [[ ! -f "${cfg.clientSecretFile}" ]]; then
-                echo "Error: Client secret file ${cfg.clientSecretFile} not found"
-                exit 1
-              fi
-
-              export IMMICH_OAUTH_CLIENT_SECRET="$(cat "${cfg.clientSecretFile}")"
-
-              # The nixpkgs module sets this in services.immich.environment.IMMICH_CONFIG_FILE
-              nixpkgs_config_file="${
-                lib.optionalString (config.services.immich.settings != null) (pkgs.formats.json { }).generate
-                  "immich.json"
-                  config.services.immich.settings
-              }"
-
-              if [[ -f "$nixpkgs_config_file" ]]; then
-                ${pkgs.envsubst}/bin/envsubst < "$nixpkgs_config_file" > "${runtimeConfigFile}"
-              else
-                echo "Error: Could not find nixpkgs-generated config file: $nixpkgs_config_file"
-                exit 1
-              fi
-
-              # Set proper ownership and permissions
-              chown ${config.services.immich.user}:${config.services.immich.group} "${runtimeConfigFile}"
-              chmod 600 "${runtimeConfigFile}"
-
-              unset IMMICH_OAUTH_CLIENT_SECRET
-            '';
-          };
-        };
-
-        systemd.services.immich-server = {
-          environment = {
-            IMMICH_CONFIG_FILE = lib.mkForce runtimeConfigFile;
-          };
-          requires = [ "immich-config-setup.service" ];
-          after = [ "immich-config-setup.service" ];
-        };
-
-        systemd.paths.immich-config-watch = {
-          wantedBy = [ "multi-user.target" ];
-          pathConfig = {
-            PathChanged = cfg.clientSecretFile;
-            Unit = "immich-config-setup.service";
-          };
         };
 
         services.nginx.virtualHosts.${cfg.domain} = {

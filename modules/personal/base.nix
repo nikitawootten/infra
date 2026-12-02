@@ -31,6 +31,7 @@
         wget
         git
         tmux
+        dix
       ];
 
       programs.gnupg.agent = {

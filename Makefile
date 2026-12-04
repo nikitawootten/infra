@@ -106,6 +106,7 @@ out:
 flake-graph: out/flake-graph.svg ## Build the flake-graph diagram
 
 out/flake-graph.svg: out flake.lock
+	$(NIX_CMD) flake archive --json > /dev/null
 	$(NIX_CMD) develop --command bash -euo pipefail -c 'flake-graph --size flake.lock | dot -Tsvg > out/flake-graph.svg'
 
 .PHONY: clean

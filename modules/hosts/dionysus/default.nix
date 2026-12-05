@@ -1,7 +1,7 @@
 { self, inputs, ... }:
 let
-  secrets = import ./../../../secrets;
-  keys = import ./../../../keys.nix;
+  secrets = import inputs.secrets;
+  keys = import "${inputs.secrets}/keys.nix";
   specialArgs = {
     inherit
       secrets

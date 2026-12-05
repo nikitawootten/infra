@@ -451,7 +451,8 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "peck": "peck",
-        "pre-commit-hooks": "pre-commit-hooks"
+        "pre-commit-hooks": "pre-commit-hooks",
+        "secrets": "secrets"
       }
     },
     "rust-overlay": {
@@ -473,6 +474,22 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796512243,
+        "narHash": "sha256-3SUxOukyYF2G3NuNzCGFmjcWuYITZrSeutNuPzY5Ssk=",
+        "ref": "refs/heads/main",
+        "rev": "bb9b3c9d07109e0e3066b100257d68ecc71928a3",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/nikitawootten/infra-secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/nikitawootten/infra-secrets"
       }
     },
     "systems": {

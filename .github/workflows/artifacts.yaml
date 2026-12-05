@@ -8,6 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      - name: Allow fetching infra-secrets
+        env:
+          TOKEN: ${{ secrets.INFRA_SECRETS_TOKEN }}
+        run: >-
+          git config --global
+          url."https://x-access-token:$TOKEN@github.com/".insteadOf
+          "ssh://git@github.com/"
       - uses: cachix/install-nix-action@v20
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}

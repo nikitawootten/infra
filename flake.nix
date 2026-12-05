@@ -34,6 +34,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    secrets = {
+      url = "git+ssh://git@github.com/nikitawootten/infra-secrets";
+      flake = false;
+    };
     # Declarative management of flatpaks
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.4.1";
     flake-graph = {

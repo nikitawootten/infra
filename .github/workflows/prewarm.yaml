@@ -13,6 +13,13 @@ jobs:
     runs-on: [self-hosted, hades]
     steps:
       - uses: actions/checkout@v4
+      - name: Allow fetching infra-secrets
+        env:
+          TOKEN: ${{ secrets.INFRA_SECRETS_TOKEN }}
+        run: >-
+          git config --global
+          url."https://x-access-token:$TOKEN@github.com/".insteadOf
+          "ssh://git@github.com/"
 
       - name: Build every machine
         run: make build-machines LINK_DIR=/var/lib/github-runner/gc-roots/prewarm

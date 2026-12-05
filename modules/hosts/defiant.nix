@@ -1,7 +1,7 @@
 { self, inputs, ... }:
 let
-  secrets = import ./../../secrets;
-  keys = import ./../../keys.nix;
+  secrets = import inputs.secrets;
+  keys = import "${inputs.secrets}/keys.nix";
 
   # Args passed to home-manager and nixos modules
   specialArgs = {

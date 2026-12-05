@@ -6,7 +6,6 @@
   audiobookshelf-client-secret = ./audiobookshelf-client-secret.age;
   oauth2-proxy-client-secret = ./oauth2-proxy-client-secret.age;
   oauth2-proxy-config = ./oauth2-proxy-config.age;
-  sonarr-basic-auth = ./sonarr-basic-auth.age;
   grafana-client-secret = ./grafana-client-secret.age;
   discord-webhook = ./discord-webhook.age;
   grafana-secret = ./grafana-secret.age;

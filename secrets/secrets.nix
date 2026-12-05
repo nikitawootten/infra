@@ -14,7 +14,6 @@ in
   "audiobookshelf-client-secret.age".publicKeys = hades_keyset;
   "oauth2-proxy-client-secret.age".publicKeys = hades_keyset;
   "oauth2-proxy-config.age".publicKeys = hades_keyset;
-  "sonarr-basic-auth.age".publicKeys = hades_keyset;
   "grafana-client-secret.age".publicKeys = hades_keyset;
   "discord-webhook.age".publicKeys = hades_keyset;
   "grafana-secret.age".publicKeys = hades_keyset;

@@ -93,8 +93,6 @@ in
           systemd.services.systemd-networkd.restartTriggers = [ secrets.protonvpn-private-key ];
           age.secrets.audiobookshelf-client-secret.file = secrets.audiobookshelf-client-secret;
           age.secrets.audiobookshelf-client-secret.owner = "kanidm";
-          age.secrets.sonarr-basic-auth.file = secrets."sonarr-basic-auth";
-          age.secrets.sonarr-basic-auth.owner = "nginx";
           age.secrets.miniflux-client-secret.file = secrets.miniflux-client-secret;
           age.secrets.miniflux-client-secret.owner = "kanidm";
           age.secrets.miniflux-env.file = secrets.miniflux-env;
@@ -108,7 +106,6 @@ in
             configRoot = "/storage/config";
             qbittorrent.wireguardPrivateKeyFile = config.age.secrets.protonvpn-private-key.path;
             audiobookshelf.clientSecretFile = config.age.secrets.audiobookshelf-client-secret.path;
-            sonarr.authHeaderFile = config.age.secrets."sonarr-basic-auth".path;
             miniflux.clientSecretFile = config.age.secrets.miniflux-client-secret.path;
             miniflux.envFile = config.age.secrets.miniflux-env.path;
           };

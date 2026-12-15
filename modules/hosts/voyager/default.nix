@@ -26,7 +26,7 @@ in
             inputs.nixos-hardware.nixosModules.framework-11th-gen-intel
             inputs.lanzaboote.nixosModules.lanzaboote
             self.nixosModules.personal
-            self.nixosModules.niri
+            self.nixosModules.umbriel
             self.nixosModules.bluetooth
             self.nixosModules.role-play
             self.nixosModules.role-security
@@ -42,20 +42,15 @@ in
 
           services.udev.packages = [ pkgs.yubikey-personalization ];
 
-          personal.niri.greeterSettings.output = {
+          personal.umbriel.greeterSettings.output = {
             layout = "eDP-1:0,0";
             scales = "eDP-1:1.5";
           };
 
-          personal.niri.extraSettings._children = [
-            {
-              output = {
-                _args = [ "eDP-1" ];
-                scale = 1.5;
-                variable-refresh-rate = { };
-              };
-            }
-          ];
+          personal.umbriel.extraSettings.output."eDP-1" = {
+            scale = 1.5;
+            vrr = "always";
+          };
 
           services.fprintd.enable = lib.mkForce false;
 

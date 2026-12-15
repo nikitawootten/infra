@@ -1,4 +1,4 @@
--- Written by Noctalia's `nvim-base16` user template; see modules/personal/niri.nix.
+-- Written by Noctalia's `nvim-base16` user template; see modules/personal/umbriel/noctalia.nix.
 local noctalia_base16 = vim.fn.stdpath("state") .. "/noctalia-base16.lua"
 
 local function apply_noctalia_base16()

@@ -1,6 +1,6 @@
 { inputs, self, ... }:
 {
-  flake.nixosModules.niri-noctalia =
+  flake.nixosModules.umbriel-noctalia =
     {
       config,
       pkgs,
@@ -16,7 +16,7 @@
       openRepo = args: "${workspace}; exec ghostty --working-directory=\"$ws/{selection}\"${args}";
     in
     {
-      options.personal.niri.idleAction = lib.mkOption {
+      options.personal.umbriel.idleAction = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = "suspend-then-hibernate";
         description = "systemctl sleep verb noctalia runs on idle, or null to only blank the screens";
@@ -34,12 +34,21 @@
                 clipboard_enabled = true;
                 launch_apps_as_systemd_services = true;
                 settings_show_advanced = true;
-                niri_overview_type_to_launch_enabled = true;
+                umbriel_overview_type_to_launch_enabled = true;
                 screen_time_enabled = true;
                 password_style = "random";
                 polkit_agent = true;
 
                 launcher.dmenu.entry = {
+                  layout = {
+                    label = "Workspace layout";
+                    prefix = "layout";
+                    glyph = "layout-grid";
+                    global = false;
+                    command = "printf '%s\\n' scrolling dwindle master stacking";
+                    # Noctalia shell-quotes the selected layout automatically.
+                    exec = "${lib.getExe config.programs.umbriel.package} msg workspace-set-layout {selection}";
+                  };
                   proj = {
                     label = "Projects";
                     prefix = "proj";
@@ -68,7 +77,7 @@
                     "gtk3"
                     "gtk4"
                     "ghostty"
-                    "niri"
+                    "umbriel"
                     "qt"
                   ];
                   # Path must match `noctalia_base16` in modules/editor/config/lua/plugins/colorscheme.lua.
@@ -101,16 +110,16 @@
                   timeout = 5 * 60;
                 };
                 screen-off = {
-                  enabled = config.personal.niri.idleAction == null;
+                  enabled = config.personal.umbriel.idleAction == null;
                   action = "screen_off";
                   timeout = 6 * 60;
                 };
               }
-              // lib.optionalAttrs (config.personal.niri.idleAction != null) {
+              // lib.optionalAttrs (config.personal.umbriel.idleAction != null) {
                 suspend = {
                   enabled = true;
                   action = "command";
-                  command = "systemctl ${config.personal.niri.idleAction}";
+                  command = "systemctl ${config.personal.umbriel.idleAction}";
                   timeout = 6 * 60;
                 };
               };

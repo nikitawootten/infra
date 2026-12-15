@@ -358,15 +358,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796348078,
-        "narHash": "sha256-ALs9IZaPgUSIIUADFcVicxCC1TZwCaqDGbnaW1IbmmU=",
+        "lastModified": 1797257335,
+        "narHash": "sha256-1Osaq+yF35yA671/SF37JNG2DXWeAKyj2Gpc/7yesyc=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "2ddbb8b640534d74821305731b39848ed922d26f",
+        "rev": "102ad37c506cfa11607b041bb1f32e9c1cac1b36",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
+        "ref": "v5.8.0",
         "repo": "noctalia",
         "type": "github"
       }
@@ -378,15 +379,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796207535,
-        "narHash": "sha256-5uMVZBqk380slyIprYIV0Vaz/nnMdDYE+uXCzc7lmxM=",
+        "lastModified": 1797257044,
+        "narHash": "sha256-Q6zDDUanMwSYgIL3VQfwHMN7pnUv/VYac1R3uCHFVYo=",
         "owner": "noctalia-dev",
         "repo": "noctalia-greeter",
-        "rev": "ed365d282a78d0950c5fde55b716a6897db9e2ca",
+        "rev": "559bb9691e0ead9fecc19a7e6bc3dcb176ee10bf",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
+        "ref": "v1.7.3",
         "repo": "noctalia-greeter",
         "type": "github"
       }
@@ -398,11 +400,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1782268583,
-        "narHash": "sha256-jrpGvdbW8I0bcYtY/cP3kVawrGQHX3JrkwzvyRC7x5M=",
+        "lastModified": 1797307878,
+        "narHash": "sha256-1W4GDJeKauDAkrGadFJsQ3R339JiLJeGJa21dD5ni2o=",
         "owner": "nikitawootten",
         "repo": "peck",
-        "rev": "e05f2b1e3cc387dc1f9a2a9d3848b914f114e76e",
+        "rev": "d8589fb7bedd79ff55c2c759c7642235fbd6bd93",
         "type": "github"
       },
       "original": {
@@ -452,7 +454,8 @@
         "noctalia-greeter": "noctalia-greeter",
         "peck": "peck",
         "pre-commit-hooks": "pre-commit-hooks",
-        "secrets": "secrets"
+        "secrets": "secrets",
+        "umbriel": "umbriel"
       }
     },
     "rust-overlay": {
@@ -504,6 +507,49 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "umbriel": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
+      },
+      "locked": {
+        "lastModified": 1797257263,
+        "narHash": "sha256-4lknZohnqxrnUgMvnxrdS9t2eUaJhp6aNgzhd8441Jo=",
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
+        "rev": "612abd99c7713c36c07567bd1126533b5c75dc48",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "v1.1.0",
+        "repo": "umbriel",
+        "type": "github"
+      }
+    },
+    "xdg-desktop-portal-umbriel": {
+      "inputs": {
+        "nixpkgs": [
+          "umbriel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797186996,
+        "narHash": "sha256-ZJYtRI16vFnQR6eD8R9oAUUt86ECbj5zPsUVwILhH0c=",
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
+        "rev": "cec1474cb7f0cdc1ebe1d7087694aeef2d297140",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
         "type": "github"
       }
     }

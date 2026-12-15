@@ -1,25 +1,22 @@
 { inputs, ... }:
 {
-  flake.nixosModules.niri-greeter =
+  flake.nixosModules.umbriel-greeter =
     { config, lib, ... }:
     {
       imports = [ inputs.noctalia-greeter.nixosModules.default ];
 
-      options.personal.niri.greeterSettings = lib.mkOption {
+      options.personal.umbriel.greeterSettings = lib.mkOption {
         type = lib.types.attrs;
         default = { };
         description = ''
           Host-specific `greeter.toml` settings, merged over the defaults.
-          Mainly `output.{layout,scales,transforms}`: the greeter's bundled
-          wlroots compositor does not pick up the kernel `panel_orientation`
-          quirk that niri honours, so rotated panels must be spelled out.
         '';
       };
 
       config.services.displayManager.noctalia-greeter = {
         enable = true;
         settings = lib.recursiveUpdate {
-          session.default = "Niri";
+          session.default = "Umbriel";
           user.default = config.personal.user.name;
           appearance = {
             scheme = "Tokyo-Night";
@@ -34,7 +31,7 @@
             theme = "Adwaita";
             size = 24;
           };
-        } config.personal.niri.greeterSettings;
+        } config.personal.umbriel.greeterSettings;
       };
     };
 }

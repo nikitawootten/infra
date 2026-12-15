@@ -62,12 +62,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
     };
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/v1.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     noctalia = {
-      url = "github:noctalia-dev/noctalia";
+      url = "github:noctalia-dev/noctalia/v5.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Vimium-style mouseless navigation for Niri

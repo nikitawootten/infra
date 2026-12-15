@@ -5,7 +5,7 @@
   ...
 }:
 {
-  # Consumed by Noctalia's template engine, not by nvim; see modules/personal/niri.nix.
+  # Consumed by Noctalia's template engine, not by nvim; see modules/personal/umbriel/noctalia.nix.
   flake.noctaliaTemplates.nvim-base16 = ./noctalia-base16.lua;
 
   flake.wrapperModules.editor =

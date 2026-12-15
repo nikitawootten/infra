@@ -1,18 +1,26 @@
-{ self, inputs, ... }:
+{ self, ... }:
 {
-  flake.nixosModules.niri-desktop =
-    { pkgs, lib, ... }:
-    let
-      peck = inputs.peck.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in
+  flake.nixosModules.umbriel-desktop =
+    { pkgs, ... }:
     {
       programs.yubikey-touch-detector.enable = true;
 
       services.gnome.sushi.enable = true;
+      services.gnome.gnome-keyring.enable = true;
       services.gvfs.enable = true;
 
-      # Required by `peck`.
-      services.gnome.at-spi2-core.enable = true;
+      # Keep Umbriel's portals and expose GNOME Keyring to sandboxed apps.
+      xdg.portal.config.umbriel = {
+        default = [
+          "umbriel"
+          "gtk"
+        ];
+        "org.freedesktop.impl.portal.FileChooser" = [
+          "luciole"
+          "gtk"
+        ];
+        "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+      };
 
       environment.systemPackages = [
         pkgs.file-roller
@@ -25,18 +33,12 @@
         pkgs.pavucontrol
         pkgs.glib
         pkgs.wl-clipboard
-        peck
       ];
 
       hardware.brillo.enable = true;
 
       services.upower.enable = true;
       services.power-profiles-daemon.enable = true;
-
-      # https://github.com/Supreeeme/xwayland-satellite/issues/150#issuecomment-2847677630
-      programs.steam.package = pkgs.steam.override {
-        extraArgs = "-system-composer";
-      };
 
       home-manager.sharedModules = [
         {
@@ -56,30 +58,7 @@
             sha256 = "sha256-8hO46RoG4rCrB+bkIBAx/AU16jyQ6T9s5kopO6KLFo0=";
           };
 
-          systemd.user.services.peck = {
-            Unit = {
-              Description = "peck activation daemon";
-              After = [
-                "graphical-session.target"
-                "at-spi-dbus-bus.service"
-              ];
-              Wants = [ "at-spi-dbus-bus.service" ];
-              PartOf = [ "graphical-session.target" ];
-            };
-            Service = {
-              ExecStart = "${lib.getExe peck} daemon";
-              Restart = "on-failure";
-              RestartSec = 2;
-            };
-            Install.WantedBy = [ "graphical-session.target" ];
-          };
-
-          dconf.settings = {
-            "org/gnome/desktop/interface" = {
-              icon-theme = "Adwaita";
-              toolkit-accessibility = true;
-            };
-          };
+          dconf.settings."org/gnome/desktop/interface".icon-theme = "Adwaita";
 
           gtk = {
             enable = true;

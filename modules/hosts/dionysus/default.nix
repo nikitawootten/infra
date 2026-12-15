@@ -20,7 +20,7 @@ in
             ./_hardware-configuration.nix
             self.nixosModules.personal
             self.nixosModules.dslr-webcam
-            self.nixosModules.niri
+            self.nixosModules.umbriel
             self.nixosModules.bluetooth
             self.nixosModules.role-play
             self.nixosModules.role-security
@@ -51,18 +51,13 @@ in
 
           networking.hostName = "dionysus";
 
-          personal.niri.extraSettings._children = [
-            {
-              output = {
-                _args = [ "HDMI-A-1" ];
-                position._props = {
-                  x = 0;
-                  y = 0;
-                };
-                mode = "3440x1440@100.000";
-              };
-            }
-          ];
+          personal.umbriel.extraSettings.output."HDMI-A-1" = {
+            position = [
+              0
+              0
+            ];
+            mode = "3440x1440@100";
+          };
 
           home-manager.users.${config.personal.user.name} = {
             imports = [ self.homeModules.zed ];
@@ -82,7 +77,7 @@ in
 
           services.udev.packages = [ pkgs.qmk-udev-rules ];
 
-          personal.niri.idleAction = null;
+          personal.umbriel.idleAction = null;
 
           boot.kernelParams = [ "video=DP-1:panel_orientation=right_side_up" ];
 

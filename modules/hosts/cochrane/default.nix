@@ -23,7 +23,7 @@ in
           imports = [
             ./_hardware-configuration.nix
             self.nixosModules.personal
-            self.nixosModules.niri
+            self.nixosModules.umbriel
             self.nixosModules.bluetooth
             self.nixosModules.role-play
             self.nixosModules.role-security
@@ -70,26 +70,23 @@ in
           # Yield to interactive tasks during builds.
           nix.daemonCPUSchedPolicy = "idle";
 
-          personal.niri.greeterSettings.output = {
+          personal.umbriel.greeterSettings.output = {
             layout = "eDP-1:0,0";
             scales = "eDP-1:1.5";
             transforms = "eDP-1:270";
           };
 
-          personal.niri.extraSettings = {
-            _children = [
-              {
-                output = {
-                  _args = [ "eDP-1" ];
-                  scale = 1.5;
-                };
-              }
-            ];
+          personal.umbriel.extraSettings = {
+            output."eDP-1" = {
+              scale = 1.5;
+              # Match the greeter's rotation for the GPD Pocket 2 panel.
+              transform = "270";
+            };
             # Compensate for GPD Pocket 2 not having a touchpad that allows
             # for scrolling
             input.mouse = {
-              scroll-method = "on-button-down";
-              scroll-button = 273; # BTN_RIGHT
+              scroll_button = "MouseRight";
+              scroll_button_lock = false;
             };
           };
           programs.nix-ld.enable = true;

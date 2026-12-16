@@ -1,6 +1,6 @@
 { self, inputs, ... }:
-let
-  hmModule =
+{
+  flake.homeModules.role-work =
     { pkgs, lib, ... }:
     let
       claude-code = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
@@ -39,6 +39,7 @@ let
           hunspell
           hunspellDicts.en_US
           hunspellDicts.ru_RU
+          bubblewrap
         ])
         ++ (lib.lists.optionals pkgs.stdenv.hostPlatform.isDarwin [
           swiftlint
@@ -46,9 +47,6 @@ let
           swift-format
         ]);
     };
-in
-{
-  flake.homeModules.role-work = hmModule;
 
   flake.nixosModules.role-work =
     { pkgs, config, ... }:
@@ -59,7 +57,7 @@ in
         self.nixosModules.flatpak
       ];
 
-      home-manager.sharedModules = [ hmModule ];
+      home-manager.sharedModules = [ self.homeModules.role-work ];
 
       # Android development
       users.users.${config.personal.user.name}.extraGroups = [
@@ -81,7 +79,7 @@ in
     {
       imports = [ self.darwinModules.firefox ];
 
-      home-manager.sharedModules = [ hmModule ];
+      home-manager.sharedModules = [ self.homeModules.role-work ];
 
       homebrew.masApps = {
         AppleDeveloper = 640199958;

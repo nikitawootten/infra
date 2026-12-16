@@ -1,6 +1,6 @@
 { ... }:
-let
-  hmModule =
+{
+  flake.homeModules.fonts =
     { pkgs, lib, ... }:
     {
       fonts.fontconfig.enable = true;
@@ -18,9 +18,6 @@ let
         };
       };
     };
-in
-{
-  flake.homeModules.fonts = hmModule;
 
   flake.darwinModules.fonts =
     { pkgs, ... }:

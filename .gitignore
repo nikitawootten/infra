@@ -6,3 +6,5 @@ result
 
 .pre-commit-config.yaml
 out
+
+nvim.log

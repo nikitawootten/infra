@@ -1,6 +1,6 @@
-{ ... }:
-let
-  hmModule =
+{ self, ... }:
+{
+  flake.homeModules.role-play =
     { pkgs, lib, ... }:
     {
       # PrismLauncher installed via brew cask on MacOS
@@ -13,14 +13,11 @@ let
           foliate
         ];
     };
-in
-{
-  flake.homeModules.role-play = hmModule;
 
   flake.nixosModules.role-play =
     { pkgs, ... }:
     {
-      home-manager.sharedModules = [ hmModule ];
+      home-manager.sharedModules = [ self.homeModules.role-play ];
 
       nixpkgs.config.allowUnfree = true;
       programs.steam.enable = true;
@@ -32,7 +29,7 @@ in
   flake.darwinModules.role-play =
     { ... }:
     {
-      home-manager.sharedModules = [ hmModule ];
+      home-manager.sharedModules = [ self.homeModules.role-play ];
 
       homebrew.casks = [
         "steam"

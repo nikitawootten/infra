@@ -1,6 +1,6 @@
-{ ... }:
-let
-  hmModule =
+{ self, ... }:
+{
+  flake.homeModules.role-security =
     { pkgs, lib, ... }:
     {
       home.packages =
@@ -25,9 +25,6 @@ let
       # Fix font rendering for burpsuite
       home.sessionVariables._JAVA_OPTIONS = "-Dawt.useSystemAAFontSettings=lcd";
     };
-in
-{
-  flake.homeModules.role-security = hmModule;
 
   flake.nixosModules.role-security =
     {
@@ -37,7 +34,7 @@ in
       ...
     }:
     {
-      home-manager.sharedModules = [ hmModule ];
+      home-manager.sharedModules = [ self.homeModules.role-security ];
 
       users.users.${config.personal.user.name}.extraGroups = [ "wireshark" ];
       programs.wireshark.enable = lib.mkForce true;
@@ -47,7 +44,7 @@ in
   flake.darwinModules.role-security =
     { ... }:
     {
-      home-manager.sharedModules = [ hmModule ];
+      home-manager.sharedModules = [ self.homeModules.role-security ];
 
       homebrew.brews = [ "ipsw" ];
     };

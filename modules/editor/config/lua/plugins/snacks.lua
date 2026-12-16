@@ -16,7 +16,25 @@ return {
 				-- The explorer has to stay open to work as a toggleable sidebar.
 				picker = { sources = { explorer = { auto_close = false } } },
 				git = {},
-				terminal = {},
+				terminal = {
+					win = {
+						keys = {
+							zoom = {
+								"<S-Esc>",
+								function()
+									local was_typing = vim.fn.mode() == "t"
+									Snacks.zen.zoom()
+									if was_typing then
+										vim.cmd.startinsert()
+									end
+								end,
+								mode = { "n", "t" },
+								desc = "Toggle terminal zoom",
+							},
+						},
+					},
+				},
+
 				scope = {},
 				indent = { animate = { enabled = false } },
 				statuscolumn = {
@@ -43,6 +61,29 @@ return {
 			local function toggle_terminal()
 				Snacks.terminal.focus()
 			end
+			local function toggle_agent_terminal(command)
+				Snacks.terminal({ command }, {
+					win = {
+						keys = {
+							rewind = {
+								"<C-Esc>",
+								function(win)
+									local job = vim.b[win.buf].terminal_job_id
+									vim.api.nvim_chan_send(job, "\027")
+									-- Give the app time to recognize each Escape as a separate keypress.
+									vim.defer_fn(function()
+										if vim.fn.jobwait({ job }, 0)[1] == -1 then
+											vim.api.nvim_chan_send(job, "\027")
+										end
+									end, 100)
+								end,
+								mode = "t",
+								desc = "Rewind",
+							},
+						},
+					},
+				})
+			end
 
 			vim.keymap.set("n", "-", toggle_explorer, { desc = "Toggle file explorer" })
 			vim.keymap.set("n", "<M-b>", toggle_explorer, { desc = "Toggle file explorer" })
@@ -51,6 +92,12 @@ return {
 			vim.keymap.set("n", "<leader>gg", function()
 				Snacks.lazygit.open()
 			end, { desc = "LazyGit" })
+			vim.keymap.set("n", "<leader>co", function()
+				toggle_agent_terminal("codex")
+			end, { desc = "Codex" })
+			vim.keymap.set("n", "<leader>cc", function()
+				toggle_agent_terminal("claude")
+			end, { desc = "Claude Code" })
 			vim.keymap.set("n", "<leader>gS", function()
 				Snacks.picker.git_status()
 			end, { desc = "Git status" })

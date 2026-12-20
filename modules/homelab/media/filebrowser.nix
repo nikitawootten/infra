@@ -25,7 +25,7 @@
           port = 8097;
           baseURL = "/";
           externalUrl = cfg.url;
-          database = "/var/lib/filebrowser-quantum/database.db";
+          database.path = "/var/lib/filebrowser-quantum/filebrowser.sqlite";
           cacheDir = "/var/cache/filebrowser-quantum";
           disableUpdateCheck = true;
           sources = [

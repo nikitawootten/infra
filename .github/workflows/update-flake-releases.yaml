@@ -1,0 +1,89 @@
+name: Update flake releases
+on:
+  schedule: [{ cron: "23 10 * * *" }]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      inputs: ${{ steps.pins.outputs.inputs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: pins
+        run: |
+          set -e
+          pins=$(python3 .github/scripts/flake_releases.py)
+          echo "inputs=$pins" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: discover
+    if: needs.discover.outputs.inputs != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        input: ${{ fromJSON(needs.discover.outputs.inputs) }}
+    concurrency: flake-release-${{ matrix.input }}
+    env:
+      BRANCH: automation/flake/${{ matrix.input }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check stable releases unless held
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_NAME: ${{ matrix.input }}
+        run: |
+          held=$(gh pr list --state open --head "$BRANCH" --json labels \
+            --jq '[.[].labels[].name] | index("automation:hold") != null')
+          if [ "$held" = true ]; then
+            echo "PR on hold"
+            exit 0
+          fi
+          python3 .github/scripts/flake_releases.py "$INPUT_NAME"
+
+      - uses: cachix/install-nix-action@v31
+        if: steps.release.outputs.new
+        with:
+          github_access_token: ${{ github.token }}
+      - uses: DeterminateSystems/magic-nix-cache-action@main
+        if: steps.release.outputs.new
+      - name: Lock and check the release
+        if: steps.release.outputs.new
+        env:
+          TOKEN: ${{ secrets.INFRA_SECRETS_TOKEN }}
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="url.https://x-access-token:$TOKEN@github.com/.insteadOf"
+          export GIT_CONFIG_VALUE_0="ssh://git@github.com/"
+          nix flake lock
+          git diff --quiet -- flake.lock && { echo "Expected a lock change"; exit 1; }
+          make test
+      - uses: peter-evans/create-pull-request@v6
+        if: steps.release.outputs.new
+        with:
+          branch: ${{ env.BRANCH }}
+          labels: automation
+          add-paths: |
+            flake.nix
+            flake.lock
+          title: "chore: update ${{ matrix.input }} from ${{ steps.release.outputs.old }} to ${{ steps.release.outputs.new }}"
+          commit-message: "chore: update ${{ matrix.input }} to ${{ steps.release.outputs.new }}"
+          body: |
+            Updates `${{ matrix.input }}` from `${{ steps.release.outputs.old }}` to `${{ steps.release.outputs.new }}`.
+
+            [Release notes](https://github.com/${{ steps.release.outputs.repo }}/releases/tag/${{ steps.release.outputs.new }}) · [Full changelog](https://github.com/${{ steps.release.outputs.repo }}/compare/${{ steps.release.outputs.old }}...${{ steps.release.outputs.new }})
+
+            Add `automation:hold` to pause updates to this PR.

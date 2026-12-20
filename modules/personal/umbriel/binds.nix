@@ -2,6 +2,7 @@
 {
   flake.homeModules.umbriel-binds = {
     programs.umbriel.settings.keybinds = {
+      "Mod+Space" = "keyboard-layout-next";
       "Mod+Shift+E" = "session-quit";
       "Mod+Shift+Slash" = "cheatsheet-toggle";
       "Mod+Shift+Q" = "window-close";

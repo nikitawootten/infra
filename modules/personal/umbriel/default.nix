@@ -67,7 +67,7 @@
                     };
                     keyboard = {
                       layout = "us,ru";
-                      options = "grp:win_space_toggle,caps:escape";
+                      options = "caps:escape";
                     };
                     mouse.scroll_factor = 0.5;
                     touchpad = {

@@ -30,6 +30,8 @@
           };
 
           dconf.settings."org/gnome/desktop/interface".toolkit-accessibility = true;
+
+          programs.umbriel.settings.keybinds."Mod+Shift+Space" = "spawn peck activate";
         }
       ];
     };

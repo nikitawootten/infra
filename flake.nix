@@ -39,7 +39,7 @@
       flake = false;
     };
     # Declarative management of flatpaks
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.4.1";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
     flake-graph = {
       url = "github:nikitawootten/flake-graph";
       inputs.nixpkgs.follows = "nixpkgs";

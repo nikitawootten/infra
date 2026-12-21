@@ -43,11 +43,6 @@
               ]
             );
         };
-
-        runner = pkgs.mkShell {
-          name = "infra-runner";
-          packages = [ inputs.llm-agents.packages.${system}.codex ];
-        };
       };
     };
 }

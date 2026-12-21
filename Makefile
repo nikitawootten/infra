@@ -28,20 +28,15 @@ update: ## Update "flake.lock"
 LINK_DIR ?=
 
 .PHONY: build-machines
-build-machines: ## Build every NixOS machine closure. Set LINK_DIR to root results as GC roots.
+build-machines: ## Emit host and store path for each NixOS machine. Set LINK_DIR to root results as GC roots.
 	@if [ -n "$(LINK_DIR)" ]; then mkdir -p "$(LINK_DIR)"; fi
-	@$(NIX_CMD) flake show --json 2>/dev/null | jq -r '.nixosConfigurations | keys[]' | \
+	@set -eo pipefail; $(NIX_CMD) flake show --json 2>/dev/null | jq -r '.nixosConfigurations | keys[]' | \
 	while read -r host; do \
 	  echo "==> $$host" >&2; \
-	  $(NIX_CMD) build --print-out-paths \
+	  path=$$($(NIX_CMD) build --print-out-paths \
 	    $(if $(LINK_DIR),--out-link "$(LINK_DIR)/$$host",--no-link) \
-	    ".#nixosConfigurations.$$host.config.system.build.toplevel"; \
-	done
-
-.PHONY: closure-diff
-closure-diff: ## Diff machine closures between $(OLD) and $(NEW) out-path lists
-	@paste -d' ' $(OLD) $(NEW) | while read -r old new; do \
-	  echo "### $$new"; nix store diff-closures "$$old" "$$new"; echo; \
+	    ".#nixosConfigurations.$$host.config.system.build.toplevel"); \
+	  printf '%s\t%s\n' "$$host" "$$path"; \
 	done
 
 .PHONY: machine-warnings

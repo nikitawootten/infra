@@ -53,10 +53,9 @@ jobs:
         if: steps.hold.outputs.skip != 'true'
         run: make build-machines LINK_DIR=/var/lib/github-runner/gc-roots/update/new > new-paths.txt
 
-      - name: Diff closures and warnings
+      - name: Diff warnings
         if: steps.hold.outputs.skip != 'true'
         run: |
-          make closure-diff OLD=old-paths.txt NEW=new-paths.txt > closure-diff.md
           make machine-warnings > warnings-new.json
           jq -n --slurpfile o warnings-old.json --slurpfile n warnings-new.json '
             ($o[0] | map({key:.host, value:.warnings}) | from_entries) as $old
@@ -66,16 +65,8 @@ jobs:
 
       - name: Generate release notes
         if: steps.hold.outputs.skip != 'true'
-        env:
-          CODEX_HOME: /var/lib/github-runner/codex
         run: |
-          test "$(jq -r '.auth_mode' "$CODEX_HOME/auth.json")" = chatgpt
-          nix develop .#runner --command codex exec --sandbox read-only --ephemeral \
-            --ignore-user-config --output-last-message notes.md \
-            "Write concise Markdown release notes for this NixOS flake update, \
-             grouped by input. Return only the release notes. \
-             Use this closure diff as ground truth for what shipped:\n\n\
-             $(cat closure-diff.md)"
+          bash scripts/flake-changelog.sh flake.lock.old flake.lock old-paths.txt new-paths.txt > notes.md
 
       - name: Assemble PR body
         if: steps.hold.outputs.skip != 'true'

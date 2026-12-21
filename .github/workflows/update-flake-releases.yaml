@@ -85,5 +85,3 @@ jobs:
             Updates `${{ matrix.input }}` from `${{ steps.release.outputs.old }}` to `${{ steps.release.outputs.new }}`.
 
             [Release notes](https://github.com/${{ steps.release.outputs.repo }}/releases/tag/${{ steps.release.outputs.new }}) · [Full changelog](https://github.com/${{ steps.release.outputs.repo }}/compare/${{ steps.release.outputs.old }}...${{ steps.release.outputs.new }})
-
-            Add `automation:hold` to pause updates to this PR.
